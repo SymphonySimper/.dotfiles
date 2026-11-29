@@ -37,10 +37,6 @@ fmt-check:
     nix fmt -- --ci --quiet
 
 [unix]
-last-week-commits:
-    ./scripts/flake-last-week-commits.sh
-
-[unix]
 news-home HOST=hostname:
     home-manager news --flake .#{{ HOST }}
 
