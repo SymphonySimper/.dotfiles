@@ -1,5 +1,6 @@
 { ... }: {
   imports = [
+    ./ai
     ./git
     ./nixvim
     ./shell
