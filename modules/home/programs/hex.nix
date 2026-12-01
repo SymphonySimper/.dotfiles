@@ -17,7 +17,7 @@
 
       language = "en";
       installModel = true;
-      model = "cohere_transcribe";
+      model = "parakeet_unified_en";
 
       settings = {
         "labs.unload_idle" = true;
