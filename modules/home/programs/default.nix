@@ -14,6 +14,7 @@
     ./discord.nix
     ./fd.nix
     ./fzf.nix
+    ./gh.nix
     ./hex.nix
     ./just.nix
     ./kitty.nix

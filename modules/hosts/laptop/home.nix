@@ -22,15 +22,12 @@
   programs.chromium.enable = true;
   programs.clipboard.enable = true;
   programs.discord.enable = true;
+  programs.gh.enable = true;
   programs.hex.enable = true;
   programs.kitty.enable = true;
 
   programs.btop.gpu.amd = true;
 
-  programs.gh = {
-    enable = true;
-    settings.git_protocol = "ssh";
-  };
 
   programs.git.user = {
     name = "SymphonySimper";
