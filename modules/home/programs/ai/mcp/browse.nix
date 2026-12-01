@@ -12,7 +12,7 @@ in
     enable = lib.mkEnableOption "OpenCode Browse";
   };
 
-  config = lib.mkIf (cfg.enable && config.programs.chromium.enable) {
+  config = lib.mkIf (cfg.enable && config.programs.mcp.enable && config.programs.chromium.enable) {
     home.packages = [ aiPkgs.opencode-browse ];
 
     programs.mcp.servers.browse = {
