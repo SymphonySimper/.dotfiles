@@ -1,6 +1,8 @@
 { inputs, pkgs, ... }: {
   imports = [
     ./mcp
+
+    ./context.nix
   ];
 
   _module.args = {
