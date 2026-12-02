@@ -20,7 +20,6 @@
 
   programs.bitwarden.enable = true;
   programs.chromium.enable = true;
-  programs.claude-code.enable = true;
   programs.clipboard.enable = true;
   programs.discord.enable = true;
   programs.gh.enable = true;
@@ -29,11 +28,14 @@
 
   programs.btop.gpu.amd = true;
 
-
   programs.git.user = {
     name = "SymphonySimper";
     email = "50240805+SymphonySimper@users.noreply.github.com";
   };
+
+  # AI
+  programs.mcp.enable = true;
+  programs.claude-code.enable = true;
 
   home.packages = [
     pkgs.libreoffice
