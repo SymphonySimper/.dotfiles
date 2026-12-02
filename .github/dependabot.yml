@@ -10,3 +10,5 @@ updates:
     groups:
       inputs:
         patterns: ["*"]
+    cooldown:
+      exclude: ["llm-agents"]
