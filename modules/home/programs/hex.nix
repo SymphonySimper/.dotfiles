@@ -24,7 +24,6 @@
         history_retention = "day";
 
         "labs.filler_words" = true;
-        "labs.smart_spacing" = true;
         "labs.spoken_formatting" = true;
         "labs.spoken_symbols" = true;
 
