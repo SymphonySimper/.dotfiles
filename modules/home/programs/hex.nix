@@ -20,7 +20,7 @@
       model = "parakeet_unified_en";
 
       settings = {
-        shortcut_mode = "toggle";
+        shortcut_mode = "hold";
         history_retention = "day";
 
         "labs.filler_words" = true;
