@@ -20,6 +20,7 @@
 
   programs.bitwarden.enable = true;
   programs.chromium.enable = true;
+  programs.claude-code.enable = true;
   programs.clipboard.enable = true;
   programs.discord.enable = true;
   programs.gh.enable = true;
@@ -37,7 +38,6 @@
   home.packages = [
     pkgs.libreoffice
 
-    aiPkgs.claude-code
     aiPkgs.opencode2
     aiPkgs.t3code-desktop
     aiPkgs.antigravity-cli

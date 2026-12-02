@@ -3,6 +3,7 @@
     ./mcp
 
     ./context.nix
+    ./claude-code.nix
   ];
 
   _module.args = {
