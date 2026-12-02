@@ -5,14 +5,14 @@
   ...
 }:
 let
-  cfg = config.programs.ai.mcp.browse;
+  cfg = config.programs.ai.mcp;
 in
 {
   options.programs.ai.mcp.browse = {
     enable = lib.mkEnableOption "OpenCode Browse";
   };
 
-  config = lib.mkIf (cfg.enable && config.programs.mcp.enable && config.programs.chromium.enable) {
+  config = lib.mkIf (cfg.enable && cfg.browse.enable && config.programs.chromium.enable) {
     home.packages = [ aiPkgs.opencode-browse ];
 
     programs.mcp.servers.browse = {

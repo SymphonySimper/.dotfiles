@@ -34,7 +34,11 @@
   };
 
   # AI
-  programs.mcp.enable = true;
+  programs.ai.mcp = {
+    enable = true;
+    browse.enable = true;
+  };
+
   programs.claude-code.enable = true;
 
   home.packages = [
