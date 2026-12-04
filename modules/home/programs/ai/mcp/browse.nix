@@ -26,7 +26,9 @@ in
 
     programs.ai.context = ''
       ## Browser
-      - When I say "my browser", use the `browse` MCP server: it drives my real Chromium with my logins and tabs. Don't use a built-in or preview browser for it.
+      - Use the `browse` MCP server for any site other than what we're developing, especially ones that need my logins. It drives my day-to-day browser, with my logins and tabs. Use a built-in or preview browser only for local development: previews, mock-ups and testing what we're building.
+      - To only read a public page, web fetch or search is fine. Use `browse` when you need to log in, click or fill something in.
+      - Before an action that's hard to undo (publish, submit, pay, delete, send), tell me what you're about to do and wait, unless I asked for that exact action.
       - Enter text with `locator.fill(text)`, never `type`, `insertText` or `pressSequentially`. `\n` adds a line break without sending.
       - When I say "takeover" or "use my <site> tab", use the tab I lent you: find it with `tabs` (`lent: true`) and pass its id as `tab`. Don't open a new tab or navigate it away. If it isn't listed, ask me to lend it. When done, release it with `tabs` close.
     '';
