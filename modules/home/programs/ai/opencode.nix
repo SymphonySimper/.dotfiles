@@ -10,7 +10,7 @@ in
 {
   config = lib.mkIf cfg.enable {
     programs.opencode = {
-      package = lib.mkDefault aiPkgs.opencode2;
+      package = aiPkgs.opencode2;
 
       enableMcpIntegration = true;
       context = config.programs.ai.context;

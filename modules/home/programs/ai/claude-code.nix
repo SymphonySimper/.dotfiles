@@ -10,7 +10,7 @@ in
 {
   config = lib.mkIf cfg.enable {
     programs.claude-code = {
-      package = lib.mkDefault aiPkgs.claude-code;
+      package = aiPkgs.claude-code;
 
       enableMcpIntegration = true;
       context = config.programs.ai.context;

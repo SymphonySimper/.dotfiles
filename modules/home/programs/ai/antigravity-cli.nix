@@ -10,7 +10,7 @@ in
 {
   config = lib.mkIf cfg.enable {
     programs.antigravity-cli = {
-      package = lib.mkDefault aiPkgs.antigravity-cli;
+      package = aiPkgs.antigravity-cli;
 
       enableMcpIntegration = true;
       context.GEMINI = config.programs.ai.context;
