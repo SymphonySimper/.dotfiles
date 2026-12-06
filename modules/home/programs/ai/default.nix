@@ -3,6 +3,8 @@
     ./mcp
 
     ./context.nix
+
+    ./antigravity-cli.nix
     ./claude-code.nix
     ./opencode.nix
   ];
