@@ -8,7 +8,7 @@ let
   cfg = config.programs.codex;
 in
 {
-  config = lib.mkIf cfg.enable {
+  config = {
     programs.codex = {
       package = aiPkgs.codex;
 
@@ -16,6 +16,15 @@ in
       context = config.programs.ai.context;
 
       mutableSettings = true;
+    };
+
+    programs.t3code.userSettings = {
+      providerInstances.codex = {
+        driver = "codex";
+        displayName = "Codex";
+        enabled = cfg.enable;
+        config.binaryPath = lib.getExe cfg.package;
+      };
     };
   };
 }

@@ -6,9 +6,10 @@
 }:
 let
   cfg = config.programs.opencode;
+  instanceId = "opencode";
 in
 {
-  config = lib.mkIf cfg.enable {
+  config = {
     programs.opencode = {
       package = aiPkgs.opencode2;
 
@@ -16,6 +17,20 @@ in
       context = config.programs.ai.context;
 
       mutableSettings = true;
+    };
+
+    programs.t3code.userSettings = {
+      textGenerationModelSelection = lib.mkIf cfg.enable {
+        inherit instanceId;
+        model = "opencode/big-pickle";
+      };
+
+      providerInstances.${instanceId} = {
+        driver = "opencode";
+        displayName = "OpenCode";
+        enabled = cfg.enable;
+        config.binaryPath = lib.getExe cfg.package;
+      };
     };
   };
 }

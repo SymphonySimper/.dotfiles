@@ -8,7 +8,7 @@ let
   cfg = config.programs.antigravity-cli;
 in
 {
-  config = lib.mkIf cfg.enable {
+  config = {
     programs.antigravity-cli = {
       package = aiPkgs.antigravity-cli;
 
@@ -16,6 +16,15 @@ in
       context.GEMINI = config.programs.ai.context;
 
       mutableSettings = true;
+    };
+
+    programs.t3code.userSettings = {
+      providerInstances.antigravity = {
+        driver = "antigravity";
+        displayName = "Antigravity";
+        enabled = cfg.enable;
+        config.binaryPath = lib.getExe cfg.package;
+      };
     };
   };
 }

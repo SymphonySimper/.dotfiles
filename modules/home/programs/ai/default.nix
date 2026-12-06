@@ -4,10 +4,12 @@
 
     ./context.nix
 
+    # interfaces
     ./antigravity-cli.nix
     ./claude-code.nix
     ./codex.nix
     ./opencode.nix
+    ./t3code.nix
   ];
 
   _module.args = {
