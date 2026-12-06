@@ -1,4 +1,4 @@
-{ pkgs, aiPkgs, ... }: {
+{ pkgs, ... }: {
   imports = [ ../../users/symph/home.nix ];
 
   desktop.enable = true;
@@ -39,13 +39,12 @@
     browse.enable = true;
   };
 
+  programs.antigravity-cli.enable = true;
   programs.claude-code.enable = true;
+  programs.opencode.enable = true;
+  programs.t3code.enable = true;
 
   home.packages = [
     pkgs.libreoffice
-
-    aiPkgs.opencode2
-    aiPkgs.t3code-desktop
-    aiPkgs.antigravity-cli
   ];
 }
