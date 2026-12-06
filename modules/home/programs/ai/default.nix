@@ -4,6 +4,7 @@
 
     ./context.nix
     ./claude-code.nix
+    ./opencode.nix
   ];
 
   _module.args = {
