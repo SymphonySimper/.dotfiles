@@ -18,7 +18,8 @@ in
       mutableSettings = true;
 
       settings = {
-        theme = lib.mkDefault "auto";
+        enableArtifact = false;
+        theme = "auto";
       };
     };
   };
