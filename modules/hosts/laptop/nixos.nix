@@ -26,6 +26,5 @@
   desktop.enable = true;
 
   programs.chromium.enable = true;
-  programs.epic-games-launcher.enable = true;
   programs.steam.enable = true;
 }
