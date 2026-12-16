@@ -36,6 +36,7 @@
   # AI
   programs.ai.mcp = {
     enable = true;
+    baku.enable = true;
     browse.enable = true;
   };
 

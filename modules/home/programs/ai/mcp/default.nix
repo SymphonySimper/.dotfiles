@@ -1,5 +1,6 @@
 { config, lib, ... }: {
   imports = [
+    ./baku.nix
     ./browse.nix
   ];
 
