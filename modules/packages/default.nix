@@ -10,6 +10,7 @@ forAllSystems (
     pkgs = import nixpkgs { inherit system; };
   in
   {
+    baku = pkgs.callPackage ./baku.nix { };
     bentopdf = pkgs.callPackage ./bentopdf.nix { };
     nixpkgs-review-pr = pkgs.callPackage ./nixpkgs-review-pr.nix { };
     ocr = pkgs.callPackage ./ocr.nix { };
