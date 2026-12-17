@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "baku";
-  version = "0.7.2";
+  version = "0.7.4";
 
   src = fetchurl {
     url = "https://github.com/anomalyco/baku/releases/download/v${finalAttrs.version}/baku-${finalAttrs.version}-linux-x64.tar.zst";
-    hash = "sha256-xggDumU39+TfuM/ha83U5EwKKbDR1PDzPULfqzOfwMc=";
+    hash = "sha256-GgxP2DQzcqsjPmCiL0P8l18ezy3284cdBQ1aJCdF674=";
   };
 
   nativeBuildInputs = [
