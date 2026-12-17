@@ -27,6 +27,10 @@
       - Before posting, commenting or editing anything public for me (GitHub issues, PRs, comments, messages), show me the exact text and wait for my approval. Keep it short and plain, no fluff.
       - End the body with an AI disclosure, inside the body itself, never as a separate comment:
         `---` then `_AI disclosure: this was researched and written with <agent> (<model>) and reviewed by me before posting._`
+
+      ## Model names
+      - "deepseek" means `opencode-go/deepseek-v4.1-flash`.
+      - If that model doesn't exist, ask me.
     '';
   };
 }
