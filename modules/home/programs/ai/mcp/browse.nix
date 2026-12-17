@@ -6,6 +6,11 @@
 }:
 let
   cfg = config.programs.ai.mcp;
+
+  # the relay reads settings from its environment, which overrides the extension's options page
+  env = {
+    OPENCODE_BROWSER_AGENT_WINDOW = "current";
+  };
 in
 {
   options.programs.ai.mcp.browse = {
@@ -14,10 +19,12 @@ in
 
   config = lib.mkIf (cfg.enable && cfg.browse.enable && config.programs.chromium.enable) {
     home.packages = [ aiPkgs.opencode-browse ];
+    home.sessionVariables = env;
 
     programs.mcp.servers.browse = {
       command = lib.getExe' aiPkgs.opencode-browse "browse";
       args = [ "mcp" ];
+      inherit env;
     };
 
     programs.chromium.extensions = [
