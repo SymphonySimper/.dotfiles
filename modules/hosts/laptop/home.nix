@@ -40,9 +40,7 @@
     browse.enable = true;
   };
 
-  programs.antigravity-cli.enable = true;
   programs.claude-code.enable = true;
-  programs.opencode.enable = true;
   programs.t3code.enable = true;
 
   home.packages = [
