@@ -40,7 +40,11 @@
     browse.enable = true;
   };
 
-  programs.claude-code.enable = true;
+  programs.claude-code = {
+    enable = true;
+    desktop.enable = true;
+  };
+
   programs.t3code.enable = true;
 
   home.packages = [

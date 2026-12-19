@@ -8,7 +8,18 @@ let
   cfg = config.programs.claude-code;
 in
 {
-  config = {
+  options.programs.claude-code = {
+    desktop = {
+      enable = lib.mkEnableOption "Claude Desktop";
+
+      package = lib.mkOption {
+        type = lib.types.package;
+        default = aiPkgs.claude-desktop;
+      };
+    };
+  };
+
+  config = lib.mkIf cfg.enable {
     programs.claude-code = {
       package = aiPkgs.claude-code;
 
@@ -36,5 +47,7 @@ in
         };
       };
     };
+
+    home.packages = lib.mkIf cfg.desktop.enable [ cfg.desktop.package ];
   };
 }
