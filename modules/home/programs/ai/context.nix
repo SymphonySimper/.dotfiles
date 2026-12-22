@@ -1,4 +1,4 @@
-{ lib, ... }: {
+{ config, lib, ... }: {
   options.programs.ai.context = lib.mkOption {
     type = lib.types.lines;
     description = "Global context for agents";
@@ -11,6 +11,10 @@
 
       ## Missing tools
       - If a command isn't on PATH (e.g. ffmpeg), run it through Nix instead of installing it or giving up: `nix run nixpkgs#ffmpeg -- <args>`. For several tools at once, use `nix shell nixpkgs#ffmpeg nixpkgs#imagemagick -c <cmd>`.
+
+      ## New projects
+      - Create new projects in `${config.xdg.userDirs.projects}/<category>/<name>`, with a kebab-case name. List the existing categories first and use the one that fits the main language or platform (e.g. `web`, `rust`, `python`, `godot`). If none fits, ask before adding one.
+      - Run `git init` there, and add a `.gitignore` and an `AGENTS.md`.
 
       ## Agent files in projects
       - Project instructions go in `AGENTS.md`. Never create `CLAUDE.md`, `GEMINI.md` or other per-agent versions, even as a symlink or import: every agent I use reads `AGENTS.md`, and Claude Code skips it when a `CLAUDE.md` exists.
