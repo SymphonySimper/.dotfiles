@@ -7,6 +7,7 @@
 let
   cfg = config.programs.gh;
   gh = lib.getExe cfg.package;
+  git = lib.getExe config.programs.git.package;
 
   # "Mine" means the gh user is a repo admin, so org repos count too.
   prMerge = pkgs.writeShellScript "pr-merge" ''
@@ -67,6 +68,22 @@ let
 
     echo "merged $url"
   '';
+
+  repoCreate = pkgs.writeShellScript "repo-create" ''
+    set -e
+    root=$(${git} rev-parse --show-toplevel)
+
+    # With only rebase allowed, it is always the default merge method.
+    repo=$(${gh} api user/repos --jq .full_name \
+      -f name="''${root##*/}" \
+      -F private=true \
+      -F allow_merge_commit=false \
+      -F allow_squash_merge=false \
+      -F delete_branch_on_merge=true)
+
+    ${git} remote add origin "git@default:$repo.git"
+    ${git} push --set-upstream origin HEAD
+  '';
 in
 {
   config = lib.mkIf cfg.enable {
@@ -75,6 +92,10 @@ in
     };
 
     programs.ai.context = ''
+      ## Creating GitHub repos
+      - Only when I ask, and only for new repos: commit first, then run only `${repoCreate}` from inside the repo. It creates a private repo with my merge settings, adds `origin` and pushes. On failure, relay its message and stop.
+      - Make it public only if I explicitly ask.
+
       ## Merging PRs
       - To merge a PR, run only `${prMerge} <number>` from inside the repo; it does all checks. On failure, relay its message and stop. Never use a merge commit.
     '';
