@@ -14,7 +14,7 @@ in
 
       package = lib.mkOption {
         type = lib.types.package;
-        default = aiPkgs.claude-desktop;
+        default = aiPkgs.claude-desktop.unwrapped;
       };
     };
   };
