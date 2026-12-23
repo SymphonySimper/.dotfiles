@@ -28,6 +28,16 @@ in
   config = lib.mkIf config.dev.blood.enable {
     home.packages = [ package ];
 
+    programs.ai = {
+      # The release only bundles SKILL.md, without the references and examples it links to
+      skills.blood = "${package.source}/skills/blood";
+
+      context = ''
+        ## Blood
+        - Blood (`blood`) is installed through Nix: never run `blood update`, `blood toolchain install` or its install script, even if its skill says to.
+      '';
+    };
+
     programs.nixvim = {
       filetype.extension.blood = "blood";
       files."ftplugin/blood.lua".localOpts.commentstring = "// %s";
