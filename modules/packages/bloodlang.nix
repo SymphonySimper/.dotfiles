@@ -67,7 +67,6 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  # Fixup must not change the executable after the std-store is built
   dontStrip = true;
   dontPatchELF = true;
 

@@ -8,7 +8,6 @@
 let
   package = self.packages.${pkgs.stdenv.hostPlatform.system}.bloodlang;
 
-  # Not in nvim-treesitter
   grammar = pkgs.tree-sitter.buildGrammar {
     language = "blood";
     version = "0-unstable-2026-12-22";

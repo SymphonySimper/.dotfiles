@@ -73,7 +73,6 @@ let
     set -e
     root=$(${git} rev-parse --show-toplevel)
 
-    # With only rebase allowed, it is always the default merge method.
     repo=$(${gh} api user/repos --jq .full_name \
       -f name="''${root##*/}" \
       -F private=true \
