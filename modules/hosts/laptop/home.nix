@@ -7,6 +7,7 @@
   theme.gtk.enable = true;
 
   dev.android.enable = true;
+  dev.blood.enable = true;
   dev.go.enable = true;
   dev.json.enable = true;
   dev.markdown.enable = true;
