@@ -26,5 +26,8 @@
   desktop.enable = true;
 
   programs.chromium.enable = true;
-  programs.steam.enable = true;
+  programs.steam = {
+    enable = true;
+    lsfg-vk.enable = true;
+  };
 }
