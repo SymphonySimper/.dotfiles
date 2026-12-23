@@ -12,6 +12,7 @@ forAllSystems (
   {
     baku = pkgs.callPackage ./baku.nix { };
     bentopdf = pkgs.callPackage ./bentopdf.nix { };
+    bloodlang = pkgs.callPackage ./bloodlang.nix { };
     nixpkgs-review-pr = pkgs.callPackage ./nixpkgs-review-pr.nix { };
     ocr = pkgs.callPackage ./ocr.nix { };
     vidconv = pkgs.callPackage ./vidconv.nix { };
