@@ -42,7 +42,6 @@ in
         enabled = cfg.enable;
 
         config = {
-          autoCompactWindow = "250000";
           binaryPath = lib.getExe cfg.package;
           homePath = "~/.claude";
         };
