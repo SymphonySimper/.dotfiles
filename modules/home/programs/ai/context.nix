@@ -15,7 +15,7 @@
       ## New projects
       - Create new projects in `${config.xdg.userDirs.projects}/<category>/<name>`, with a kebab-case name. List the existing categories first and use the one that fits the main language or platform (e.g. `web`, `rust`, `python`, `godot`). If none fits, ask before adding one.
       - Run `git init` there, and add a `.gitignore` and an `AGENTS.md`.
-
+      - Use Linux kernel style commits (`subsystem: summary`), and note that in the new project's `AGENTS.md`.
       ## Agent files in projects
       - Project instructions go in `AGENTS.md`. Never create `CLAUDE.md`, `GEMINI.md` or other per-agent versions, even as a symlink or import: every agent I use reads `AGENTS.md`, and Claude Code skips it when a `CLAUDE.md` exists.
       - Skills go in `.agents/skills/<name>/SKILL.md`, never in per-agent folders. Claude Code only looks in `.claude/skills`, so if that doesn't exist, link it once: `mkdir -p .claude && ln -s ../.agents/skills .claude/skills`.
