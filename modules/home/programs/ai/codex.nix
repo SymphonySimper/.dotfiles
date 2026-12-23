@@ -14,6 +14,7 @@ in
 
       enableMcpIntegration = true;
       context = config.programs.ai.context;
+      skills = config.programs.ai.skills;
 
       mutableSettings = true;
     };

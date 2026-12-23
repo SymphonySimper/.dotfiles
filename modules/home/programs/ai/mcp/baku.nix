@@ -9,7 +9,6 @@ let
   cfg = config.programs.ai.mcp;
 
   package = self.packages.${pkgs.stdenv.hostPlatform.system}.baku;
-  skills.baku = "${package}/skills/baku";
 in
 {
   options.programs.ai.mcp.baku = {
@@ -24,10 +23,7 @@ in
       args = [ "mcp" ];
     };
 
-    programs.antigravity-cli = { inherit skills; };
-    programs.claude-code = { inherit skills; };
-    programs.codex = { inherit skills; };
-    programs.opencode = { inherit skills; };
+    programs.ai.skills.baku = "${package}/skills/baku";
 
     programs.ai.context = ''
       ## Baku

@@ -3,6 +3,7 @@
     ./mcp
 
     ./context.nix
+    ./skills.nix
 
     # interfaces
     ./antigravity-cli.nix
