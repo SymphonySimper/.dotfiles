@@ -32,6 +32,7 @@ in
   catppuccin.tmux.enable = false;
 
   programs.tmux.extraConfig = ''
+    set -g window-status-current-style default
     set-hook -g client-light-theme "source-file ${mkTheme config.theme.colors.light}"
     set-hook -g client-dark-theme "source-file ${mkTheme config.theme.colors.dark}"
   '';
