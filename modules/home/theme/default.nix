@@ -103,6 +103,34 @@ in
     };
 
     _module.args = {
+      # Sets `$theme` to light or dark for programs that can't detect it
+      mkThemeWrapper =
+        package: args:
+        let
+          # Asks for the background color, then for a status report (ends in n)
+          # so that terminals that ignore the first query don't cause a wait
+          detect = pkgs.writeText "detect-theme" ''
+            theme=dark
+            { read -rs -t 1 -d n -p $'\e]11;?\e\\\e[5n' reply </dev/tty 2>/dev/tty; } 2>/dev/null || true
+            [[ $reply == *rgb:*/[89a-fA-F]*/* ]] && theme=light
+            unset reply
+          '';
+        in
+        pkgs.symlinkJoin {
+          inherit (package) pname version;
+          paths = [
+            package
+            (lib.getMan package)
+          ];
+          nativeBuildInputs = [ pkgs.makeWrapper ];
+          postBuild = ''
+            wrapProgram $out/bin/${package.meta.mainProgram} \
+              --run '. ${detect}' \
+              ${args}
+          '';
+          meta = { inherit (package.meta) mainProgram; };
+        };
+
       mkGetTheme =
         {
           name,
