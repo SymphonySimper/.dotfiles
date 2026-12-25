@@ -8,6 +8,16 @@
 let
   cfg = config.theme;
   themePkgs = inputs.catppuccin.packages.${pkgs.stdenv.hostPlatform.system};
+
+  colorType = lib.types.attrsOf (
+    lib.types.submodule {
+      options = {
+        hex = lib.mkOption { type = lib.types.str; };
+        hsl = lib.mkOption { type = lib.types.attrsOf lib.types.str; };
+        rgb = lib.mkOption { type = lib.types.attrsOf lib.types.str; };
+      };
+    }
+  );
 in
 {
   imports = [
@@ -58,27 +68,30 @@ in
       default = cfg.flavors.${if cfg.light then "dark" else "light"};
     };
 
+    colors = lib.mkOption {
+      readOnly = true;
+      description = "Palettes of the light and dark flavors";
+      type = lib.types.attrsOf colorType;
+      default =
+        let
+          palette = builtins.fromJSON (builtins.readFile "${themePkgs.palette}/palette.json");
+          mkConvertToString = set: builtins.mapAttrs (_: value: toString value) set;
+        in
+        builtins.mapAttrs (
+          _: flavor:
+          builtins.mapAttrs (_: value: {
+            hex = value.hex;
+            hsl = mkConvertToString value.hsl;
+            rgb = mkConvertToString value.rgb;
+          }) palette.${flavor}.colors
+        ) cfg.flavors;
+    };
+
     color = lib.mkOption {
       readOnly = true;
       description = "Active flavor pallete";
-      type = lib.types.attrsOf (
-        lib.types.submodule {
-          options = {
-            hex = lib.mkOption { type = lib.types.str; };
-            hsl = lib.mkOption { type = lib.types.attrsOf lib.types.str; };
-            rgb = lib.mkOption { type = lib.types.attrsOf lib.types.str; };
-          };
-        }
-      );
-      default =
-        let
-          mkConvertToString = set: builtins.mapAttrs (_: value: toString value) set;
-        in
-        builtins.mapAttrs (_: value: {
-          hex = value.hex;
-          hsl = mkConvertToString value.hsl;
-          rgb = mkConvertToString value.rgb;
-        }) (builtins.fromJSON (builtins.readFile "${themePkgs.palette}/palette.json")).${cfg.flavor}.colors;
+      type = colorType;
+      default = cfg.colors.${if cfg.light then "light" else "dark"};
     };
   };
 
@@ -95,6 +108,7 @@ in
         {
           name,
           package ? null,
+          flavor ? cfg.flavor,
           returnName ? true,
         }:
         let
@@ -122,7 +136,7 @@ in
 
           format = [
             (mkCapitalize formatKeys.name "catppuccin")
-            (mkCapitalize formatKeys.flavor cfg.flavor)
+            (mkCapitalize formatKeys.flavor flavor)
             (mkCapitalize formatKeys.accent cfg.accent)
           ];
 
