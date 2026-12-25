@@ -86,6 +86,8 @@ let
 in
 {
   config = lib.mkIf cfg.enable {
+    catppuccin.glamour.enable = false;
+
     programs.gh = {
       settings.git_protocol = "ssh";
     };
