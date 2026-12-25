@@ -1,9 +1,20 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  mkGetTheme,
+  ...
+}:
 let
+  theme = mkGetTheme {
+    name = "%name%-%flavor%";
+    flavor = config.theme.flavors.dark;
+  };
   shared = import ../_shared.nix { inherit config; };
 in
 {
   imports = [ ./cd-bookmarks.nix ];
+
+  catppuccin.fish.enable = false;
 
   programs.fish = {
     enable = lib.mkDefault true;
@@ -11,6 +22,7 @@ in
 
     interactiveShellInit = ''
       set --global fish_greeting ""
+      fish_config theme choose ${theme}
 
       # prompt variables
       set --global _my_prompt_reset (set_color --reset)
