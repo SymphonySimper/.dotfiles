@@ -32,7 +32,12 @@
 
     colorschemes.catppuccin = {
       enable = true;
-      settings.flavour = config.theme.flavor;
+      settings = {
+        flavour = "auto"; # follows `background`, which is set from the terminal
+        background = {
+          inherit (config.theme.flavors) light dark;
+        };
+      };
     };
   };
 }
