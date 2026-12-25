@@ -4,7 +4,6 @@
   desktop.enable = true;
 
   theme.fonts.enable = true;
-  theme.gtk.enable = true;
 
   dev.android.enable = true;
   dev.blood.enable = true;

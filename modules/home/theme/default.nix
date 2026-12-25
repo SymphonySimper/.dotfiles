@@ -24,7 +24,6 @@ in
     inputs.catppuccin.homeModules.catppuccin
 
     ./fonts.nix
-    ./gtk.nix
   ];
 
   options.theme = {
