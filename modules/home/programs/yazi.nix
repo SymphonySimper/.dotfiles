@@ -2,6 +2,7 @@
   config,
   pkgs,
   lib,
+  mkGetTheme,
   ...
 }:
 let
@@ -15,6 +16,8 @@ in
   };
 
   config = {
+    catppuccin.yazi.enable = false;
+
     programs.yazi = {
       enable = lib.mkDefault true;
       shellWrapperName = "y";
@@ -31,6 +34,23 @@ in
           ])
         ];
       };
+
+      theme.flavor = config.theme.flavors;
+      flavors = lib.genAttrs (lib.attrValues config.theme.flavors) (
+        flavor:
+        pkgs.linkFarm flavor {
+          "flavor.toml" = mkGetTheme {
+            inherit flavor;
+            package = "yazi";
+            name = "%flavor%/%name%-%flavor%-%accent%.toml";
+          };
+          "tmtheme.xml" = mkGetTheme {
+            inherit flavor;
+            package = "bat";
+            name = "%NAME% %FLAVOR%.tmTheme";
+          };
+        }
+      );
 
       settings = {
         mgr.linemode = "mtime";
