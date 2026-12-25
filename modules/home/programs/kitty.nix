@@ -1,4 +1,10 @@
-{ config, lib, ... }: {
+{
+  config,
+  lib,
+  mkGetTheme,
+  ...
+}:
+{
   config = lib.mkIf config.programs.kitty.enable {
     desktop.keybinds = [
       {
@@ -15,7 +21,38 @@
 
     programs.tmux.terminal = "kitty";
 
+    # Appended to the auto themes, as they override the colors in kitty.conf
+    xdg.configFile =
+      let
+        mkTabBar = color: {
+          text = lib.mkAfter ''
+            tab_bar_background ${color.crust.hex}
+            inactive_tab_background ${color.surface0.hex}
+          '';
+        };
+      in
+      lib.mapAttrs' (name: lib.nameValuePair "kitty/${name}-theme.auto.conf") rec {
+        light = mkTabBar config.theme.colors.light;
+        dark = mkTabBar config.theme.colors.dark;
+        no-preference = light;
+      };
+
     programs.kitty = {
+      autoThemeFiles =
+        let
+          mkTheme =
+            flavor:
+            mkGetTheme {
+              name = "%NAME%-%FLAVOR%";
+              inherit flavor;
+            };
+        in
+        rec {
+          light = mkTheme config.theme.flavors.light;
+          dark = mkTheme config.theme.flavors.dark;
+          noPreference = light;
+        };
+
       shellIntegration.mode = "no-prompt-mark no-cursor";
 
       font = {
@@ -42,8 +79,6 @@
         tab_bar_style = "separator";
         tab_separator = "''";
         tab_title_template = "' [{index}] {title} '";
-        tab_bar_background = config.theme.color.crust.hex;
-        inactive_tab_background = config.theme.color.surface0.hex;
 
         # performance
         auto_reload_config = -1;
