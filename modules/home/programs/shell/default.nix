@@ -5,7 +5,7 @@
   ...
 }:
 let
-  shared = import ./_shared.nix { inherit config; };
+  shared = import ./_shared.nix;
 in
 {
   imports = [
@@ -31,11 +31,10 @@ in
     initExtra = lib.strings.concatLines [
       (
         let
-          boldColor = "\\e[38;2;${shared.prompt.color.rgb.r};${shared.prompt.color.rgb.g};${shared.prompt.color.rgb.b};1m";
           reset = "\\e[0m";
         in
         ''
-          PS1='\[${boldColor}\]\w\n${shared.prompt.arrow} \[${reset}\]'
+          PS1='\[${shared.prompt.color}\]\w\n${shared.prompt.arrow} \[${reset}\]'
         ''
       )
     ];

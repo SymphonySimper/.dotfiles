@@ -9,7 +9,7 @@ let
     name = "%name%-%flavor%";
     flavor = config.theme.flavors.dark;
   };
-  shared = import ../_shared.nix { inherit config; };
+  shared = import ../_shared.nix;
 in
 {
   imports = [ ./cd-bookmarks.nix ];
@@ -26,13 +26,12 @@ in
 
       # prompt variables
       set --global _my_prompt_reset (set_color --reset)
-      set --global _my_prompt_bold_color (set_color --bold '${shared.prompt.color.hex}')
     '';
 
     functions = {
       # based on `astronaut` prompt
       fish_prompt.body = ''
-        echo -e "$_my_prompt_bold_color$(string replace "$HOME" '~' "$PWD") \n${shared.prompt.arrow}$_my_prompt_reset "
+        echo -e "${shared.prompt.color}$(string replace "$HOME" '~' "$PWD") \n${shared.prompt.arrow}$_my_prompt_reset "
       '';
     };
   };
