@@ -24,16 +24,17 @@
     # Appended to the auto themes, as they override the colors in kitty.conf
     xdg.configFile =
       let
-        mkTabBar = color: {
+        mkColors = color: {
           text = lib.mkAfter ''
             tab_bar_background ${color.crust.hex}
             inactive_tab_background ${color.surface0.hex}
+            color105 ${color.lavender.hex}
           '';
         };
       in
       lib.mapAttrs' (name: lib.nameValuePair "kitty/${name}-theme.auto.conf") rec {
-        light = mkTabBar config.theme.colors.light;
-        dark = mkTabBar config.theme.colors.dark;
+        light = mkColors config.theme.colors.light;
+        dark = mkColors config.theme.colors.dark;
         no-preference = light;
       };
 
