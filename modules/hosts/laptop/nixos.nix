@@ -8,7 +8,12 @@
 
   # refer: https://gitlab.freedesktop.org/drm/amd/-/issues/3647
   # prevents system freeze
-  boot.kernelParams = [ "amdgpu.dcdebugmask=0x10" ];
+  boot.kernelParams = [
+    "amdgpu.dcdebugmask=0x10"
+    # refer: https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2088733
+    # trial: CPU stuck at 0.9 GHz after long suspends
+    "acpi.ec_no_wakeup=1"
+  ];
 
   hardware.facter.reportPath = ./facter.json;
   hardware.logitech.wireless.enable = true;
