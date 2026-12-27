@@ -8,17 +8,10 @@ let
   cfg = config.programs.steam;
 in
 {
-  options.programs.steam.lsfg-vk.enable =
-    lib.mkEnableOption "Lossless Scaling frame generation (lsfg-vk)";
-
   config = lib.mkIf cfg.enable {
     nixpkgs.config.allowUnfreePackages = [
       "steam"
       "steam-unwrapped"
-    ]
-    ++ lib.optionals cfg.lsfg-vk.enable [
-      "lsfg-vk"
-      "lsfg-vk-ui"
     ];
 
     programs = {
@@ -48,12 +41,6 @@ in
         (pkgs.writeShellScriptBin "mygamescope" ''
           LD_PRELOAD="" exec gamescope "$@"
         '')
-      ]
-      # Needs Lossless Scaling installed from Steam, on its `lsfg-vk` beta branch.
-      # refer: https://lsfg-vk.dev/docs/getting-started/
-      ++ lib.optionals cfg.lsfg-vk.enable [
-        pkgs.lsfg-vk
-        pkgs.lsfg-vk-ui
       ];
     };
   };
