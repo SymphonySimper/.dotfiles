@@ -15,6 +15,7 @@
       ## New projects
       - Create new projects in `${config.xdg.userDirs.projects}/<category>/<name>`, with a kebab-case name. List the existing categories first and use the one that fits the main language or platform (e.g. `web`, `rust`, `python`, `godot`). If none fits, ask before adding one.
       - Run `git init` there, and add a `.gitignore` and an `AGENTS.md`.
+      - If the project has commands to run (e.g. dev, build, test, lint), add a `justfile` with a recipe for each.
       - Use Linux kernel style commits (`subsystem: summary`), with `repo` for repository setup and conventions (e.g. `repo: add readme`) and `treewide` for changes spanning the whole tree. Note this in the new project's `AGENTS.md`.
 
       ## Agent files in projects
