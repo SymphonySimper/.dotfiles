@@ -11,7 +11,7 @@
   boot.kernelParams = [
     "amdgpu.dcdebugmask=0x10"
     # refer: https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2088733
-    # trial: CPU stuck at 0.9 GHz after long suspends
+    # avoids CPU stuck at 0.9 GHz after long suspends
     "acpi.ec_no_wakeup=1"
   ];
 
